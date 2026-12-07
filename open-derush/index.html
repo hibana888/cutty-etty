@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Open-Derush</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Open-Derush</h1>
+      <span class="badge">Open Source · No Limit</span>
+    </header>
+
+    <section class="controls">
+      <div class="field">
+        <label for="trackSelect">Audio Source Track</label>
+        <select id="trackSelect">
+          <option value="-1">Selected Clip (Default)</option>
+          <option value="0">Audio Track 1 (A1)</option>
+          <option value="1">Audio Track 2 (A2)</option>
+          <option value="2">Audio Track 3 (A3)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="threshold">Silence Threshold: <strong id="thresholdVal">-40 dB</strong></label>
+        <input type="range" id="threshold" min="-60" max="-10" step="1" value="-40" />
+      </div>
+
+      <div class="field">
+        <label for="minSilence">Min Silence Duration: <strong id="minSilenceVal">400 ms</strong></label>
+        <input type="range" id="minSilence" min="100" max="3000" step="50" value="400" />
+      </div>
+
+      <div class="field">
+        <label for="padding">Speech Padding: <strong id="paddingVal">100 ms</strong></label>
+        <input type="range" id="padding" min="0" max="500" step="10" value="100" />
+      </div>
+
+      <div class="field checkbox-field">
+        <label>
+          <input type="checkbox" id="backupSeq" checked />
+          Duplicate sequence before cutting (protect original)
+        </label>
+      </div>
+    </section>
+
+    <div class="btn-row">
+      <button id="previewBtn" class="secondary-btn">Analyze &amp; Preview</button>
+      <button id="applyBtn" class="primary-btn" disabled>Apply Cuts</button>
+    </div>
+
+    <button id="diagBtn" class="diag-btn">Test Premiere Connection</button>
+
+    <div id="previewBox" class="preview-box hidden">
+      <div id="previewSummary" class="preview-summary"></div>
+      <ul id="previewList" class="preview-list"></ul>
+    </div>
+
+    <div id="status" class="status">Ready. Select clips or an audio track on the timeline.</div>
+    <pre id="debugLog" class="debug-log"></pre>
+  </div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
